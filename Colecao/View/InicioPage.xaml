@@ -1,0 +1,14 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="Colecao.View.InicioPage" Title="Início">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Menu" Clicked="Menu_Clicked"/>
+    </ContentPage.ToolbarItems>
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16">
+            <Image Source="estante.png" WidthRequest="112" HeightRequest="80" HorizontalOptions="Start" SemanticProperties.Description="Livros em uma estante"/>
+            <Label Text="Minha coleção" FontSize="30" FontAttributes="Bold"/>
+            <Label Text="Organize seus livros, filmes e jogos e acompanhe o que já concluiu."/>
+            <Button Text="Abrir catálogo" Clicked="Catalogo_Clicked"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

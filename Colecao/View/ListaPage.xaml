@@ -1,0 +1,29 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="Colecao.View.ListaPage">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Menu" Clicked="Menu_Clicked"/>
+    </ContentPage.ToolbarItems>
+    <Grid Padding="16" RowDefinitions="Auto,Auto,*,Auto" RowSpacing="10">
+        <SearchBar Placeholder="Pesquisar por título ou ID" TextChanged="Busca_TextChanged"/>
+        <Button Grid.Row="1" Text="Adicionar item" Clicked="Novo_Clicked"/>
+        <CollectionView Grid.Row="2" ItemsSource="{Binding Itens}" EmptyView="Nenhum item encontrado.">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <VerticalStackLayout Padding="0,10" Spacing="5">
+                        <Label Text="{Binding Titulo}" FontAttributes="Bold" FontSize="18"/>
+                        <HorizontalStackLayout Spacing="10">
+                            <Label Text="{Binding Id, StringFormat='ID {0}'}"/>
+                            <Label Text="Favorito" IsVisible="{Binding Favorito}"/>
+                            <Label Text="Concluído" IsVisible="{Binding Concluido}"/>
+                        </HorizontalStackLayout>
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                            <Button Text="Editar" Clicked="Editar_Clicked"/>
+                            <Button Grid.Column="1" Text="Excluir" Clicked="Excluir_Clicked"/>
+                        </Grid>
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <Label x:Name="aviso" Grid.Row="3" IsVisible="False" HorizontalTextAlignment="Center"/>
+    </Grid>
+</ContentPage>
